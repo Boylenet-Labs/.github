@@ -8,12 +8,12 @@ Boylenet Labs develops open-source systems software that extends the capabilitie
 
 | Project | Focus | License |
 | --- | --- | --- |
-| [Boylenet-Labs/fabric](https://github.com/Boylenet-Labs/fabric) | Disaggregated LLM KV-cache serving runtime with fused Triton `sm_75+` quantized codecs (`AffineK8V4`, `RotatedK4V4_L01Fp16`), validated `<=256 MiB` chunked framing, hardware CRC32C (`MAGKV02\0`), and fail-closed transport reporting | Apache-2.0 |
-| [Boylenet-Labs/triad](https://github.com/Boylenet-Labs/triad) | Concurrent CPU, integrated Arc GPU (Vulkan 1.4), and NPU 3720 AI workload orchestration on Intel Arrow Lake-S with wrap-safe Intel RAPL `pkg`/`psys` power telemetry and silent numerical corruption guards | Apache-2.0 |
-| [mcboyle/boylenet-turing](https://github.com/mcboyle/boylenet-turing) | Turing (`sm_75`) CUDA kernels for Tesla T4 and RTX 2080 Ti GPUs, 25GbE RoCEv2 KV-cache transport prototypes, Rust KV-slab codec tests, and preserved `NO-GO` failure proofs | Apache-2.0 |
-| [mcboyle/boylenet-multipath](https://github.com/mcboyle/boylenet-multipath) | Asymmetric USB-C and Ethernet multipath MPTCP scheduler (`usbc_blest`), CO-RE eBPF transparent TCP-to-MPTCP upgrader, FRR OSPF/BFD templates, and a `netns`/`veth`/`tc` benchmark harness | GPL-2.0 |
-| [mcboyle/boylenet-usbc-net](https://github.com/mcboyle/boylenet-usbc-net) | Linux kernel L3 networking over USB-C xHCI Debug Capability (`xhci_dbc`) with CRC32C-protected v5 superframes, TSO, native XDP `DEVMAP_HASH` forwarding, and bring-up benchmarks | GPL-2.0 |
-| [mcboyle/boylenet-security-showcase](https://github.com/mcboyle/boylenet-security-showcase) | Curated public extract of runtime secret DLP redaction with ReDoS CPU-scaling guards, host/sandbox containment policies, CI supply-chain provenance gates, and Linux `xhci_dbc` root-cause analysis | MIT |
+| [Boylenet Fabric](https://github.com/Boylenet-Labs/fabric) | Disaggregated LLM KV-cache serving runtime with fused Triton `sm_75+` quantized codecs (`AffineK8V4`, `RotatedK4V4_L01Fp16`), validated `<=256 MiB` chunked framing, hardware CRC32C (`MAGKV02\0`), and fail-closed transport reporting | Apache-2.0 |
+| [Boylenet Triad](https://github.com/Boylenet-Labs/triad) | Concurrent CPU, integrated Arc GPU (Vulkan 1.4), and NPU 3720 AI workload orchestration on Intel Arrow Lake-S with wrap-safe Intel RAPL `pkg`/`psys` power telemetry and silent numerical corruption guards | Apache-2.0 |
+| [Boylenet Turing](https://github.com/mcboyle/boylenet-turing) | Turing (`sm_75`) CUDA kernels for Tesla T4 and RTX 2080 Ti GPUs, 25GbE RoCEv2 KV-cache transport prototypes, Rust KV-slab codec tests, and preserved `NO-GO` failure proofs | Apache-2.0 |
+| [Boylenet Multipath](https://github.com/mcboyle/boylenet-multipath) | Asymmetric USB-C and Ethernet multipath MPTCP scheduler (`usbc_blest`), CO-RE eBPF transparent TCP-to-MPTCP upgrader, FRR OSPF/BFD templates, and a `netns`/`veth`/`tc` benchmark harness | GPL-2.0 |
+| [Boylenet USB-C Net](https://github.com/mcboyle/boylenet-usbc-net) | Linux kernel L3 networking over USB-C xHCI Debug Capability (`xhci_dbc`) with CRC32C-protected v5 superframes, TSO, native XDP `DEVMAP_HASH` forwarding, and bring-up benchmarks | GPL-2.0 |
+| [Boylenet Security Showcase](https://github.com/mcboyle/boylenet-security-showcase) | Curated public extract of runtime secret DLP redaction with ReDoS CPU-scaling guards, host/sandbox containment policies, CI supply-chain provenance gates, and Linux `xhci_dbc` root-cause analysis | MIT |
 
 ## Systems Stack
 
@@ -21,22 +21,22 @@ Boylenet Labs develops open-source systems software that extends the capabilitie
 flowchart TB
     subgraph HW["Hardware Acceleration"]
         direction LR
-        turing["boylenet-turing (sm_75 CUDA / RoCEv2)"]
-        triad["Boylenet-Labs/triad (CPU / iGPU / NPU / RAPL)"]
+        turing["Boylenet Turing (sm_75 CUDA / RoCEv2)"]
+        triad["Boylenet Triad (CPU / iGPU / NPU / RAPL)"]
     end
 
     subgraph RT["Disaggregated Runtime"]
-        fabric["Boylenet-Labs/fabric (Quantized KV + CRC32C)"]
+        fabric["Boylenet Fabric (Quantized KV + CRC32C)"]
     end
 
     subgraph NET["Interconnect & Transport"]
         direction LR
-        usbc["boylenet-usbc-net (xhci_dbc / XDP / TSO)"]
-        multipath["boylenet-multipath (MPTCP / eBPF / FRR)"]
+        usbc["Boylenet USB-C Net (xhci_dbc / XDP / TSO)"]
+        multipath["Boylenet Multipath (MPTCP / eBPF / FRR)"]
     end
 
     subgraph VAL["Reproducible Validation & Security"]
-        sec["boylenet-security-showcase (DLP / Supply-Chain / Root-Cause)"]
+        sec["Boylenet Security Showcase (DLP / Supply-Chain / Root-Cause)"]
     end
 
     turing --> fabric
