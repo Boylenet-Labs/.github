@@ -18,11 +18,13 @@ Boylenet Labs develops open-source systems software that extends the capabilitie
 ## Interactive Portal & Research Infrastructure
 
 - **Interactive Benchmark Explorer (live):** [boylenet-labs.github.io](https://boylenet-labs.github.io/) — Browse published receipts, hardware profiles, methodology, and interactive architecture diagrams.
-- **Additional Staged Projects (repositories not yet published on GitHub):**
-  - **Boylenet Atlas** — Portable `atlas.v1` hardware capability, topology reconciliation, and OPSEC-sanitized manifest tooling.
-  - **Boylenet Grid** — Offline, dry-run electrical-graph constraint solver and power-aware admission/shedding simulator for heterogeneous compute labs.
-  - **Boylenet Bench** — Shared zero-dependency reproducibility primitives: strict RFC 8259 receipts, paired statistics, OPSEC hygiene scanner, and README-vs-receipt drift checker.
-  - **Boylenet Publications** — Staged engineering articles, SHA-256-verified companion bundles, and citation metadata.
+
+| Project | Focus | License |
+| --- | --- | --- |
+| [Boylenet Atlas](https://github.com/Boylenet-Labs/atlas) | Hardware capability, topology, and virtualization-masking profiler (5-tier SHA-256 silicon fingerprinting) | Apache-2.0 |
+| [Boylenet Grid](https://github.com/Boylenet-Labs/grid) | Power-aware compute admission solver enforcing NEC 80% branch-circuit limits with fail-closed telemetry gates | Apache-2.0 |
+| [Boylenet Bench](https://github.com/Boylenet-Labs/bench) | Deterministic benchmark receipt validation, paired non-parametric statistics, OPSEC scanning, and Replay regression gating | Apache-2.0 |
+| [Boylenet Publications](https://github.com/Boylenet-Labs/publications) | Reproducible systems research articles, immutable receipts, and verification suites from Boylenet Labs | Apache-2.0 |
 
 ## Systems Stack
 
