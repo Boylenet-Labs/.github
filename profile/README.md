@@ -10,10 +10,19 @@ Boylenet Labs develops open-source systems software that extends the capabilitie
 | --- | --- | --- |
 | [Boylenet Fabric](https://github.com/Boylenet-Labs/fabric) | Disaggregated LLM KV-cache serving runtime with fused Triton `sm_75+` quantized codecs (`AffineK8V4`, `RotatedK4V4_L01Fp16`), validated `<=256 MiB` chunked framing, hardware CRC32C (`MAGKV02\0`), and fail-closed transport reporting | Apache-2.0 |
 | [Boylenet Triad](https://github.com/Boylenet-Labs/triad) | Concurrent CPU, integrated Arc GPU (Vulkan 1.4), and NPU 3720 AI workload orchestration on Intel Arrow Lake-S with wrap-safe Intel RAPL `pkg`/`psys` power telemetry and silent numerical corruption guards | Apache-2.0 |
-| [Boylenet Turing](https://github.com/mcboyle/boylenet-turing) | Turing (`sm_75`) CUDA kernels for Tesla T4 and RTX 2080 Ti GPUs, 25GbE RoCEv2 KV-cache transport prototypes, Rust KV-slab codec tests, and preserved `NO-GO` failure proofs | Apache-2.0 |
-| [Boylenet Multipath](https://github.com/mcboyle/boylenet-multipath) | Asymmetric USB-C and Ethernet multipath MPTCP scheduler (`usbc_blest`), CO-RE eBPF transparent TCP-to-MPTCP upgrader, FRR OSPF/BFD templates, and a `netns`/`veth`/`tc` benchmark harness | GPL-2.0 |
-| [Boylenet USB-C Net](https://github.com/mcboyle/boylenet-usbc-net) | Linux kernel L3 networking over USB-C xHCI Debug Capability (`xhci_dbc`) with CRC32C-protected v5 superframes, TSO, native XDP `DEVMAP_HASH` forwarding, and bring-up benchmarks | GPL-2.0 |
-| [Boylenet Security Showcase](https://github.com/mcboyle/boylenet-security-showcase) | Curated public extract of runtime secret DLP redaction with ReDoS CPU-scaling guards, host/sandbox containment policies, CI supply-chain provenance gates, and Linux `xhci_dbc` root-cause analysis | MIT |
+| [Boylenet Turing](https://github.com/Boylenet-Labs/turing) | Turing (`sm_75`) CUDA kernels for Tesla T4 and RTX 2080 Ti GPUs, 25GbE RoCEv2 KV-cache transport prototypes, Rust KV-slab codec tests, and preserved `NO-GO` failure proofs | Apache-2.0 |
+| [Boylenet Multipath](https://github.com/Boylenet-Labs/multipath) | Asymmetric USB-C and Ethernet multipath MPTCP scheduler (`usbc_blest`), CO-RE eBPF transparent TCP-to-MPTCP upgrader, FRR OSPF/BFD templates, and a `netns`/`veth`/`tc` benchmark harness | GPL-2.0 |
+| [Boylenet USB-C Net](https://github.com/Boylenet-Labs/usbc-net) | Linux kernel L3 networking over USB-C xHCI Debug Capability (`xhci_dbc`) with CRC32C-protected v5 superframes, TSO, native XDP `DEVMAP_HASH` forwarding, and bring-up benchmarks | GPL-2.0 |
+| [Boylenet Security Showcase](https://github.com/Boylenet-Labs/security-showcase) | Curated public extract of runtime secret DLP redaction with ReDoS CPU-scaling guards, host/sandbox containment policies, CI supply-chain provenance gates, and Linux `xhci_dbc` root-cause analysis | MIT |
+
+## Interactive Portal & Research Infrastructure
+
+- **Interactive Benchmark Explorer (live):** [boylenet-labs.github.io](https://boylenet-labs.github.io/) — Browse published receipts, hardware profiles, methodology, and interactive architecture diagrams.
+- **Additional Staged Projects (repositories not yet published on GitHub):**
+  - **Boylenet Atlas** — Portable `atlas.v1` hardware capability, topology reconciliation, and OPSEC-sanitized manifest tooling.
+  - **Boylenet Grid** — Offline, dry-run electrical-graph constraint solver and power-aware admission/shedding simulator for heterogeneous compute labs.
+  - **Boylenet Bench** — Shared zero-dependency reproducibility primitives: strict RFC 8259 receipts, paired statistics, OPSEC hygiene scanner, and README-vs-receipt drift checker.
+  - **Boylenet Publications** — Staged engineering articles, SHA-256-verified companion bundles, and citation metadata.
 
 ## Systems Stack
 
@@ -75,4 +84,4 @@ flowchart TB
 
 Pick a repository, run its baseline and candidate on the same hardware, and report both improvements and regressions in the project's issue tracker.
 
-[Benchmark methodology](https://github.com/Boylenet-Labs/.github/blob/main/BENCHMARK_METHODOLOGY.md) · [Contributing](https://github.com/Boylenet-Labs/.github/blob/main/CONTRIBUTING.md) · [AI-assisted development](https://github.com/Boylenet-Labs/.github/blob/main/AI_ASSISTED_DEVELOPMENT.md) · [Code of conduct](https://github.com/Boylenet-Labs/.github/blob/main/CODE_OF_CONDUCT.md) · [Security](https://github.com/Boylenet-Labs/.github/blob/main/SECURITY.md) · [Discussions](https://github.com/orgs/Boylenet-Labs/discussions) · [Contact](mailto:boylenetlabs@pm.me)
+[Explorer](https://boylenet-labs.github.io/) · [Benchmark methodology](https://github.com/Boylenet-Labs/.github/blob/main/BENCHMARK_METHODOLOGY.md) · [Contributing](https://github.com/Boylenet-Labs/.github/blob/main/CONTRIBUTING.md) · [AI-assisted development](https://github.com/Boylenet-Labs/.github/blob/main/AI_ASSISTED_DEVELOPMENT.md) · [Code of conduct](https://github.com/Boylenet-Labs/.github/blob/main/CODE_OF_CONDUCT.md) · [Security](https://github.com/Boylenet-Labs/.github/blob/main/SECURITY.md) · [Discussions](https://github.com/orgs/Boylenet-Labs/discussions) · [Contact](mailto:boylenetlabs@pm.me)
