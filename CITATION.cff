@@ -1,0 +1,19 @@
+# Citation File Format (CFF) 1.2.0
+cff-version: 1.2.0
+title: "Boylenet Labs .github"
+message: "If you use Boylenet Labs .github in research, benchmarks, or engineering work, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Boyle
+    given-names: Matthew
+    affiliation: "Boylenet Labs"
+repository-code: "https://github.com/Boylenet-Labs/.github"
+url: "https://github.com/Boylenet-Labs/.github"
+abstract: "Organization profile, engineering standards charter, benchmark methodology, AI-assisted development policy, and shared GitHub community health templates for Boylenet Labs repositories."
+keywords:
+  - boylenet-labs
+  - organization-profile
+  - community-health
+  - benchmarking
+  - reproducibility
+  - open-source
