@@ -1,15 +1,35 @@
 ## What changed and why?
 
-<!-- Link the issue and explain the change. -->
+<!-- Link the issue (if any) and explain the concrete problem, root cause, and change. Keep unrelated cleanup in separate PRs. -->
 
-## Verification
+## Verification (RED -> GREEN)
 
-<!-- List commands, hardware if relevant, results, and skipped tests. Include the original failure for fixes. -->
+<!-- List exact commands, hardware (GPU/CPU SKU, driver/kernel if relevant), pass/fail results, and any skipped tests. For bug fixes, explain or show how the original failure (RED) was reproduced before the fix (GREEN). -->
 
-## Performance and tradeoffs
+- [ ] Tests/checks added or updated for the changed behavior
+- [ ] Untested hardware/paths explicitly labeled
 
-<!-- For performance claims, include the baseline, correctness check, and sanitized results. -->
+```text
+# Paste sanitized command outputs / summaries here
+```
 
-## Review notes
+## Performance & units (if applicable)
 
-<!-- Mention compatibility risks, fallback behavior, and material AI assistance. -->
+<!-- For performance claims, provide baseline and candidate revisions, matched timing windows, repeated-run spread, explicit denominators, and machine-readable receipts. -->
+
+- [ ] All memory/storage/bandwidth sizes use binary **`GiB` / `MiB` / `KiB`** units (not ambiguous `GB`/`MB` where binary is meant)
+- [ ] On-package power telemetry (e.g., Intel RAPL `pkg`/`psys`, `nvidia-smi` board power) is labeled separately from external wall-meter watts
+- [ ] Negative, throttled, skipped, inconclusive, or blocked results remain explicitly documented (no silent fallback or omission)
+
+## OPSEC, security & license checklist
+
+- [ ] Diff, tests, fixtures, and logs contain **zero** credentials, API keys, tokens, private keys, or personal data
+- [ ] Zero RFC 1918 private IPv4 addresses, internal hostnames, real MAC/interface IDs, or personal home directory paths
+- [ ] Zero absolute symlinks committed (`git ls-files` / CI OPSEC hygiene gate passes)
+- [ ] New dependencies, copied code, and licenses are checked for SPDX compatibility and proper attribution
+
+## AI assistance disclosure
+
+AI-assisted tools were used during development, testing, and review. I take responsibility for the submitted changes.
+
+<!-- Adjust the disclosure above only if your workflow differed, accurately distinguishing automated test runs from human review/hardware verification. -->
