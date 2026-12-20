@@ -15,6 +15,39 @@ Boylenet Labs develops open-source systems software that extends the capabilitie
 | [mcboyle/boylenet-usbc-net](https://github.com/mcboyle/boylenet-usbc-net) | Linux kernel L3 networking over USB-C xHCI Debug Capability (`xhci_dbc`) with CRC32C-protected v5 superframes, TSO, native XDP `DEVMAP_HASH` forwarding, and bring-up benchmarks | GPL-2.0 |
 | [mcboyle/boylenet-security-showcase](https://github.com/mcboyle/boylenet-security-showcase) | Curated public extract of runtime secret DLP redaction with ReDoS CPU-scaling guards, host/sandbox containment policies, CI supply-chain provenance gates, and Linux `xhci_dbc` root-cause analysis | MIT |
 
+## Systems Stack
+
+```mermaid
+flowchart TB
+    subgraph HW["Hardware Acceleration"]
+        direction LR
+        turing["boylenet-turing (sm_75 CUDA / RoCEv2)"]
+        triad["Boylenet-Labs/triad (CPU / iGPU / NPU / RAPL)"]
+    end
+
+    subgraph RT["Disaggregated Runtime"]
+        fabric["Boylenet-Labs/fabric (Quantized KV + CRC32C)"]
+    end
+
+    subgraph NET["Interconnect & Transport"]
+        direction LR
+        usbc["boylenet-usbc-net (xhci_dbc / XDP / TSO)"]
+        multipath["boylenet-multipath (MPTCP / eBPF / FRR)"]
+    end
+
+    subgraph VAL["Reproducible Validation & Security"]
+        sec["boylenet-security-showcase (DLP / Supply-Chain / Root-Cause)"]
+    end
+
+    turing --> fabric
+    triad --> fabric
+    fabric --> usbc
+    fabric --> multipath
+    usbc --> multipath
+    usbc --> sec
+    multipath --> sec
+```
+
 ## Engineering Standards & Reproducibility Charter
 
 - **Hardware-verified receipts:** Published measurements use binary `GiB`/`MiB` units, matched timing windows, explicit denominators, and machine-readable logs. On-package power telemetry (such as Intel RAPL `pkg` and `psys`) is labeled separately from external wall-meter watts.
