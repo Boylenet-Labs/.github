@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="svg-title svg-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" role="img" aria-labelledby="svg-title svg-desc">
   <title id="svg-title">Boylenet-Labs Ecosystem Architecture</title>
-  <desc id="svg-desc">Publication-grade architecture diagram showing independent standalone Boylenet-Labs repositories, optional boylenet.ecosystem.v1 capability discovery contracts, the strict boylenet-grid simulation-only firewall, the boylenet-bench reproducible receipt pipeline, and the delayed one-way observatory public snapshot boundary.</desc>
+  <desc id="svg-desc">Publication-grade architecture diagram showing the 7 core standalone Boylenet-Labs repositories with live boylenet.ecosystem.v1 contracts, the live MIT boylenet-ecosystem discovery package, the strict boylenet-grid simulation-only firewall, the boylenet-bench reproducible receipt pipeline, the planned delayed one-way observatory boundary, and the 5 additional 25 Dec 2026 Quad-BOARD releases (flight-recorder, thermal-digital-twin, showcase-kit, frontier-50, and silicon-research).</desc>
   <style>
     :root {
       --bg-page: #f8fafc;
@@ -80,6 +80,7 @@
     .section-kicker { font: 700 10px var(--mono); letter-spacing: 0.08em; }
     .card-title { font: 700 14px var(--mono); fill: var(--ink-primary); }
     .card-h2 { font: 700 17px var(--mono); fill: var(--ink-primary); }
+    .mini-title { font: 700 12px var(--mono); fill: var(--ink-primary); }
     .body { font: 400 11.5px var(--sans); fill: var(--ink-secondary); }
     .body-sm { font: 400 10.5px var(--sans); fill: var(--ink-muted); }
     .code-sm { font: 600 10.5px var(--mono); fill: var(--ink-primary); }
@@ -106,16 +107,16 @@
   </defs>
 
   <!-- Outer Canvas Card -->
-  <rect x="14" y="14" width="1252" height="772" rx="16" fill="var(--bg-page)" stroke="var(--border-outer)" stroke-width="1.5" />
+  <rect x="14" y="14" width="1252" height="872" rx="16" fill="var(--bg-page)" stroke="var(--border-outer)" stroke-width="1.5" />
 
   <!-- Header -->
   <g id="header">
     <rect x="44" y="38" width="6" height="44" rx="3" fill="var(--accent-blue)" />
     <text x="62" y="57" class="title">Boylenet-Labs Ecosystem Architecture</text>
     <text x="62" y="78" class="subtitle">Standalone-First Independent Repositories  &#183;  Optional Contract Discovery  &#183;  Fail-Closed Verification</text>
-    <rect x="922" y="42" width="318" height="32" rx="16" fill="var(--accent-green-bg)" stroke="var(--accent-green-border)" stroke-width="1.2" />
-    <circle cx="942" cy="58" r="4.5" fill="var(--accent-green)" />
-    <text x="955" y="61.5" class="pill-txt" fill="var(--accent-green)">PUBLIC RELEASE  &#183;  OPSEC-CLEAN  &#183;  OFFLINE</text>
+    <rect x="944" y="42" width="296" height="32" rx="16" fill="var(--accent-green-bg)" stroke="var(--accent-green-border)" stroke-width="1.2" />
+    <circle cx="963" cy="58" r="4.5" fill="var(--accent-green)" />
+    <text x="976" y="61.5" class="pill-txt" fill="var(--accent-green)">PUBLIC  &#183;  18 REPOS  &#183;  OPSEC-CLEAN  &#183;  OFFLINE</text>
     <line x1="44" y1="98" x2="1236" y2="98" stroke="var(--border-outer)" stroke-width="1" />
   </g>
 
@@ -174,7 +175,7 @@
       <text x="64" y="618" class="code-xs">4.4 Gbps &#183; 0.002 Gbps neg. control</text>
     </g>
 
-    <text x="182" y="658" text-anchor="middle" class="body-sm">No sibling install required to run or test</text>
+    <text x="182" y="658" text-anchor="middle" class="body-sm">7/7 core repos expose boylenet.ecosystem.v1</text>
   </g>
 
   <!-- Column 2 Top: Optional Contract Bus (boylenet-ecosystem) -->
@@ -182,8 +183,8 @@
     <rect x="372" y="114" width="314" height="252" rx="12" fill="var(--accent-blue-bg)" stroke="var(--accent-blue-border)" stroke-width="1.6" />
     <text x="390" y="136" class="section-kicker" fill="var(--accent-blue)">OPTIONAL CONTRACT DISCOVERY BUS</text>
     <text x="390" y="162" class="card-h2">boylenet-ecosystem</text>
-    <rect x="614" y="146" width="54" height="22" rx="6" fill="var(--accent-blue-chip)" stroke="var(--accent-blue-border)" stroke-width="1" />
-    <text x="641" y="160.5" text-anchor="middle" class="pill-txt" fill="var(--accent-blue)">STDLIB</text>
+    <rect x="590" y="146" width="78" height="22" rx="6" fill="var(--accent-blue-chip)" stroke="var(--accent-blue-border)" stroke-width="1" />
+    <text x="629" y="160.5" text-anchor="middle" class="pill-txt" fill="var(--accent-blue)">LIVE &#183; MIT</text>
     <text x="390" y="182" class="body">Zero runtime deps &#183; Zero circular imports</text>
 
     <rect x="388" y="196" width="282" height="39" rx="7" fill="var(--bg-card)" stroke="var(--accent-blue-border)" stroke-width="1" />
@@ -289,9 +290,9 @@
   <!-- Column 4: Delayed Public Boundary (observatory) -->
   <g id="col-observatory">
     <rect x="1030" y="114" width="216" height="560" rx="12" fill="var(--accent-violet-bg)" stroke="var(--accent-violet-border)" stroke-width="1.6" />
-    <text x="1046" y="136" class="section-kicker" fill="var(--accent-violet)">PUBLIC BOUNDARY</text>
+    <text x="1046" y="136" class="section-kicker" fill="var(--accent-violet)">PLANNED BOUNDARY</text>
     <text x="1046" y="162" class="card-h2">observatory</text>
-    <text x="1046" y="180" class="code-xs">public_snapshot.v1</text>
+    <text x="1046" y="180" class="code-xs">public_snapshot.v1 (forthcoming)</text>
 
     <rect x="1044" y="196" width="188" height="84" rx="8" fill="var(--bg-card)" stroke="var(--accent-violet-border)" stroke-width="1.1" />
     <text x="1056" y="218" class="code-sm">14-Field Allowlist</text>
@@ -364,31 +365,77 @@
     <text x="1006" y="332" text-anchor="middle" class="edge-lbl" fill="var(--accent-violet)">agg</text>
   </g>
 
+  <!-- Quad-BOARD Releases Strip (25 Dec 2026) -->
+  <g id="row-quad-board-releases">
+    <rect x="34" y="690" width="1212" height="98" rx="12" fill="var(--bg-panel)" stroke="var(--border-outer)" stroke-width="1.2" />
+    <text x="50" y="710" class="section-kicker" fill="var(--accent-green)">QUAD-BOARD RELEASES &#183; 25 DEC 2026  (APACHE-2.0  &#183;  PLUS LIVE MIT boylenet-ecosystem ABOVE  &#183;  13-REPO CORE CATALOG)</text>
+
+    <!-- 1. flight-recorder -->
+    <g id="repo-flight-recorder">
+      <rect x="50" y="720" width="224" height="56" rx="8" fill="var(--bg-card)" stroke="var(--accent-green-border)" stroke-width="1.1" />
+      <text x="62" y="739" class="mini-title">flight-recorder</text>
+      <text x="62" y="754" class="body-sm">Multi-track timeline &amp; replay</text>
+      <text x="62" y="768" class="code-xs">pure stdlib &#183; CSP HTML</text>
+    </g>
+
+    <!-- 2. thermal-digital-twin -->
+    <g id="repo-thermal-digital-twin">
+      <rect x="289" y="720" width="224" height="56" rx="8" fill="var(--bg-card)" stroke="var(--accent-warn-border)" stroke-width="1.1" />
+      <text x="301" y="739" class="mini-title">thermal-digital-twin</text>
+      <text x="301" y="754" class="body-sm">2-node RC &#183; LONO 4.044 &#176;C</text>
+      <text x="301" y="768" class="code-xs">sim only &#183; 85 &#176;C ceiling</text>
+    </g>
+
+    <!-- 3. showcase-kit -->
+    <g id="repo-showcase-kit">
+      <rect x="528" y="720" width="224" height="56" rx="8" fill="var(--bg-card)" stroke="var(--accent-blue-border)" stroke-width="1.1" />
+      <text x="540" y="739" class="mini-title">showcase-kit</text>
+      <text x="540" y="754" class="body-sm">Interactive schema tour &amp; SVG</text>
+      <text x="540" y="768" class="code-xs">zero-net &#183; OPSEC gate</text>
+    </g>
+
+    <!-- 4. frontier-50 -->
+    <g id="repo-frontier-50">
+      <rect x="767" y="720" width="224" height="56" rx="8" fill="var(--bg-card)" stroke="var(--accent-blue-border)" stroke-width="1.1" />
+      <text x="779" y="739" class="mini-title">frontier-50</text>
+      <text x="779" y="754" class="body-sm">50 deterministic prototypes</text>
+      <text x="779" y="768" class="code-xs">RFC 6962 Merkle &#183; 5 suites</text>
+    </g>
+
+    <!-- 5. silicon-research -->
+    <g id="repo-silicon-research">
+      <rect x="1006" y="720" width="224" height="56" rx="8" fill="var(--bg-card)" stroke="var(--accent-green-border)" stroke-width="1.1" />
+      <text x="1018" y="739" class="mini-title">silicon-research</text>
+      <text x="1018" y="754" class="body-sm">6 hardware &amp; SM75 bundles</text>
+      <text x="1018" y="768" class="code-xs">disconfirmations preserved</text>
+    </g>
+  </g>
+
   <!-- Footer Legend -->
   <g id="legend">
-    <rect x="34" y="694" width="1212" height="68" rx="10" fill="var(--bg-panel)" stroke="var(--border-outer)" stroke-width="1" />
+    <rect x="34" y="802" width="1212" height="68" rx="10" fill="var(--bg-panel)" stroke="var(--border-outer)" stroke-width="1" />
 
     <!-- Swatch 1 -->
-    <rect x="58" y="712" width="16" height="12" rx="3" fill="var(--bg-card)" stroke="var(--border-card)" stroke-width="1.3" />
-    <text x="82" y="722" class="legend-txt">Standalone Repo</text>
+    <rect x="58" y="820" width="16" height="12" rx="3" fill="var(--bg-card)" stroke="var(--border-card)" stroke-width="1.3" />
+    <text x="82" y="830" class="legend-txt">Standalone Repo</text>
 
     <!-- Swatch 2 -->
-    <rect x="218" y="712" width="16" height="12" rx="3" fill="var(--accent-blue-bg)" stroke="var(--accent-blue)" stroke-width="1.5" />
-    <text x="242" y="722" class="legend-txt">Optional Contract (boylenet.ecosystem.v1)</text>
+    <rect x="218" y="820" width="16" height="12" rx="3" fill="var(--accent-blue-bg)" stroke="var(--accent-blue)" stroke-width="1.5" />
+    <text x="242" y="830" class="legend-txt">Optional Contract (boylenet.ecosystem.v1)</text>
 
     <!-- Swatch 3 -->
-    <rect x="526" y="712" width="16" height="12" rx="3" fill="var(--accent-warn-bg)" stroke="var(--accent-warn-border)" stroke-width="1.6" stroke-dasharray="3 2" />
-    <text x="550" y="722" class="legend-txt">simulation_only Firewall</text>
+    <rect x="526" y="820" width="16" height="12" rx="3" fill="var(--accent-warn-bg)" stroke="var(--accent-warn-border)" stroke-width="1.6" stroke-dasharray="3 2" />
+    <text x="550" y="830" class="legend-txt">simulation_only Firewall</text>
 
     <!-- Swatch 4 -->
-    <rect x="742" y="712" width="16" height="12" rx="3" fill="var(--accent-green-bg)" stroke="var(--accent-green)" stroke-width="1.5" />
-    <text x="766" y="722" class="legend-txt">Verified Receipt Pipeline</text>
+    <rect x="742" y="820" width="16" height="12" rx="3" fill="var(--accent-green-bg)" stroke="var(--accent-green)" stroke-width="1.5" />
+    <text x="766" y="830" class="legend-txt">Verified Receipt Pipeline</text>
 
     <!-- Swatch 5 -->
-    <rect x="960" y="712" width="16" height="12" rx="3" fill="var(--accent-violet-bg)" stroke="var(--accent-violet)" stroke-width="1.5" stroke-dasharray="3 2" />
-    <text x="984" y="722" class="legend-txt">One-Way Delayed Airlock</text>
+    <rect x="960" y="820" width="16" height="12" rx="3" fill="var(--accent-violet-bg)" stroke="var(--accent-violet)" stroke-width="1.5" stroke-dasharray="3 2" />
+    <text x="984" y="830" class="legend-txt">One-Way Planned Airlock</text>
 
-    <line x1="58" y1="736" x2="1222" y2="736" stroke="var(--border-outer)" stroke-width="0.8" />
-    <text x="640" y="753" text-anchor="middle" class="footer-mono">Zero circular dependencies  &#183;  Zero external fonts or links  &#183;  Zero mock telemetry  &#183;  Missing peers resolve to COULD_NOT_LOOK</text>
+    <line x1="58" y1="844" x2="1222" y2="844" stroke="var(--border-outer)" stroke-width="0.8" />
+    <text x="640" y="861" text-anchor="middle" class="footer-mono">Zero circular dependencies  &#183;  Zero external fonts or links  &#183;  Zero mock telemetry  &#183;  +5 supporting repos (usbc-net, publications, security-showcase, .github.io, .github)</text>
   </g>
 </svg>
