@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" role="img" aria-labelledby="svg-title svg-desc">
   <title id="svg-title">Boylenet-Labs Ecosystem Architecture</title>
-  <desc id="svg-desc">Publication-grade architecture diagram showing the 7 core standalone Boylenet-Labs repositories with live boylenet.ecosystem.v1 contracts, the live MIT boylenet-ecosystem discovery package, the strict boylenet-grid simulation-only firewall, the boylenet-bench reproducible receipt pipeline, the planned delayed one-way observatory boundary, and the 5 additional 25 Dec 2026 Quad-BOARD releases (flight-recorder, thermal-digital-twin, showcase-kit, frontier-50, and silicon-research).</desc>
+  <desc id="svg-desc">Publication-grade architecture diagram showing the 7 core standalone Boylenet-Labs repositories with live boylenet.ecosystem.v1 contracts (including turing SignFWHT128 32K-1M, bench llm-eval byte-iso gate, and grid multi-UPS Peukert rebalancer), the live MIT boylenet-ecosystem discovery package, the strict boylenet-grid simulation-only firewall, the boylenet-bench reproducible receipt pipeline, the planned delayed one-way observatory boundary, and the 5 additional 25 Dec 2026 Quad-BOARD releases (flight-recorder, thermal-digital-twin, showcase-kit, frontier-50, and silicon-research with 12 merged bundles 01-12 plus open PR #7 for Bundle 13 / E41 at 512K).</desc>
   <style>
     :root {
       --bg-page: #f8fafc;
@@ -132,7 +132,7 @@
       <rect x="228" y="162" width="72" height="20" rx="6" fill="var(--bg-badge)" />
       <text x="264" y="175.5" text-anchor="middle" class="pill-txt" fill="var(--ink-secondary)">atlas.v1</text>
       <text x="64" y="198" class="body">Read-only topology &amp; capability probe</text>
-      <text x="64" y="218" class="code-xs">5-tier SHA-256 &#183; NFD/DRA &#183; sanitizer</text>
+      <text x="64" y="218" class="code-xs">5-tier SHA-256 &#183; neg. controls</text>
     </g>
 
     <!-- 2. triad -->
@@ -142,7 +142,7 @@
       <rect x="228" y="262" width="72" height="20" rx="6" fill="var(--bg-badge)" />
       <text x="264" y="275.5" text-anchor="middle" class="pill-txt" fill="var(--ink-secondary)">triad.v1</text>
       <text x="64" y="298" class="body">Arrow Lake-S 35 W concurrency suite</text>
-      <text x="64" y="318" class="code-xs">CPU + Arc + NPU 3720 &#183; RAPL only</text>
+      <text x="64" y="318" class="code-xs">CPU+Arc+NPU &#183; joule scorer</text>
     </g>
 
     <!-- 3. turing -->
@@ -152,7 +152,7 @@
       <rect x="228" y="362" width="72" height="20" rx="6" fill="var(--bg-badge)" />
       <text x="264" y="375.5" text-anchor="middle" class="pill-txt" fill="var(--ink-secondary)">sm_75</text>
       <text x="64" y="398" class="body">Legacy Turing kernel &amp; serving study</text>
-      <text x="64" y="418" class="code-xs">53 receipts &#183; 72-shape GEMM sweep</text>
+      <text x="64" y="418" class="code-xs">53 rcpts &#183; SignFWHT128 32K-1M</text>
     </g>
 
     <!-- 4. fabric -->
@@ -162,7 +162,7 @@
       <rect x="218" y="462" width="82" height="20" rx="6" fill="var(--bg-badge)" />
       <text x="259" y="475.5" text-anchor="middle" class="pill-txt" fill="var(--ink-secondary)">codec_ab.v1</text>
       <text x="64" y="498" class="body">Dual-T4 disaggregated KV-cache A/B</text>
-      <text x="64" y="518" class="code-xs">m=4 locked family &#183; 1 Hz replay tmpl</text>
+      <text x="64" y="518" class="code-xs">m=4 family &#183; ring-pause guard</text>
     </g>
 
     <!-- 5. multipath -->
@@ -172,7 +172,7 @@
       <rect x="208" y="562" width="92" height="20" rx="6" fill="var(--bg-badge)" />
       <text x="254" y="575.5" text-anchor="middle" class="pill-txt" fill="var(--ink-secondary)">GPL-2.0-only</text>
       <text x="64" y="598" class="body">USB-C xhci_dbc + MPTCP scheduler</text>
-      <text x="64" y="618" class="code-xs">4.4 Gbps &#183; 0.002 Gbps neg. control</text>
+      <text x="64" y="618" class="code-xs">4.4 Gbps &#183; failover validator</text>
     </g>
 
     <text x="182" y="658" text-anchor="middle" class="body-sm">7/7 core repos expose boylenet.ecosystem.v1</text>
@@ -222,8 +222,8 @@
 
     <rect x="388" y="606" width="282" height="52" rx="7" fill="var(--bg-card)" stroke="var(--accent-warn-border)" stroke-width="1" />
     <text x="401" y="624" class="pill-txt" fill="var(--accent-warn)">READ-ONLY INPUT -&gt; DRY-RUN VERDICT</text>
-    <text x="401" y="641" class="code-xs">NEC 80% DAG &#183; 1.00x-1.30x &#183; ALLOW/DEFER/DENY</text>
-    <text x="401" y="653" class="code-xs">P0-protected deterministic shed plan</text>
+    <text x="401" y="641" class="code-xs">NEC 80% DAG &#183; Peukert multi-UPS</text>
+    <text x="401" y="653" class="code-xs">1.00x-1.30x &#183; ALLOW/DEFER/DENY</text>
   </g>
 
   <!-- Column 3: Reproducible Receipt Pipeline (boylenet-bench) -->
@@ -261,8 +261,8 @@
     <text x="758" y="440" text-anchor="middle" class="pill-txt" fill="var(--accent-green)">3</text>
     <text x="775" y="440" class="code-sm">Honest Paired Stats</text>
     <text x="750" y="464" class="body-sm">Wilcoxon / Mann-Whitney U</text>
-    <text x="750" y="481" class="body-sm">Seeded bootstrap 95% CIs</text>
-    <text x="750" y="496" class="code-xs">Holm p_holm &#183; 4-state verdict</text>
+    <text x="750" y="481" class="body-sm">Bootstrap &#183; Wilson &#183; McNemar</text>
+    <text x="750" y="496" class="code-xs">Holm &#183; llm-eval byte-iso</text>
 
     <line x1="852" y1="506" x2="852" y2="524" stroke="var(--accent-green)" stroke-width="1.6" marker-end="url(#arrow-green)" />
 
@@ -375,7 +375,7 @@
       <rect x="50" y="720" width="224" height="56" rx="8" fill="var(--bg-card)" stroke="var(--accent-green-border)" stroke-width="1.1" />
       <text x="62" y="739" class="mini-title">flight-recorder</text>
       <text x="62" y="754" class="body-sm">Multi-track timeline &amp; replay</text>
-      <text x="62" y="768" class="code-xs">pure stdlib &#183; CSP HTML</text>
+      <text x="62" y="768" class="code-xs">audit chain &#183; CSP HTML</text>
     </g>
 
     <!-- 2. thermal-digital-twin -->
@@ -383,7 +383,7 @@
       <rect x="289" y="720" width="224" height="56" rx="8" fill="var(--bg-card)" stroke="var(--accent-warn-border)" stroke-width="1.1" />
       <text x="301" y="739" class="mini-title">thermal-digital-twin</text>
       <text x="301" y="754" class="body-sm">2-node RC &#183; LONO 4.044 &#176;C</text>
-      <text x="301" y="768" class="code-xs">sim only &#183; 85 &#176;C ceiling</text>
+      <text x="301" y="768" class="code-xs">60/120s hyst &#183; 85 &#176;C cap</text>
     </g>
 
     <!-- 3. showcase-kit -->
@@ -391,7 +391,7 @@
       <rect x="528" y="720" width="224" height="56" rx="8" fill="var(--bg-card)" stroke="var(--accent-blue-border)" stroke-width="1.1" />
       <text x="540" y="739" class="mini-title">showcase-kit</text>
       <text x="540" y="754" class="body-sm">Interactive schema tour &amp; SVG</text>
-      <text x="540" y="768" class="code-xs">zero-net &#183; OPSEC gate</text>
+      <text x="540" y="768" class="code-xs">OPSEC gate &#183; receipt card</text>
     </g>
 
     <!-- 4. frontier-50 -->
@@ -399,15 +399,15 @@
       <rect x="767" y="720" width="224" height="56" rx="8" fill="var(--bg-card)" stroke="var(--accent-blue-border)" stroke-width="1.1" />
       <text x="779" y="739" class="mini-title">frontier-50</text>
       <text x="779" y="754" class="body-sm">50 deterministic prototypes</text>
-      <text x="779" y="768" class="code-xs">RFC 6962 Merkle &#183; 5 suites</text>
+      <text x="779" y="768" class="code-xs">RFC 6962 Merkle &#183; ext v1</text>
     </g>
 
     <!-- 5. silicon-research -->
     <g id="repo-silicon-research">
       <rect x="1006" y="720" width="224" height="56" rx="8" fill="var(--bg-card)" stroke="var(--accent-green-border)" stroke-width="1.1" />
       <text x="1018" y="739" class="mini-title">silicon-research</text>
-      <text x="1018" y="754" class="body-sm">6 hardware &amp; SM75 bundles</text>
-      <text x="1018" y="768" class="code-xs">disconfirmations preserved</text>
+      <text x="1018" y="754" class="body-sm">12 bundles + PR #7 (512K)</text>
+      <text x="1018" y="768" class="code-xs">E36-E41 &#183; disconfirmations</text>
     </g>
   </g>
 
