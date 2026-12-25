@@ -1,89 +1,103 @@
 # Boylenet Labs
 
-> *"How much useful computation can we extract from hardware people already own?"*
+**Reproducible systems engineering for heterogeneous compute, power-aware scheduling, and honest measurement.**
 
-Boylenet Labs develops open-source systems software that extends the capabilities of existing hardware through experimental engineering, reproducible benchmarks, and upstream collaboration.
+*How much useful, verifiable computation can we extract from hardware people already own?*
 
-## Flagship Portfolio
+![Boylenet-Labs Ecosystem Architecture](../assets/boylenet_ecosystem_architecture.svg)
 
-| Project | Focus | License |
-| --- | --- | --- |
-| [Boylenet Fabric](https://github.com/Boylenet-Labs/fabric) | Disaggregated LLM KV-cache serving runtime with fused Triton `sm_75+` quantized codecs (`AffineK8V4`, `RotatedK4V4_L01Fp16`), validated `<=256 MiB` chunked framing, hardware CRC32C (`MAGKV02\0`), and fail-closed transport reporting | Apache-2.0 |
-| [Boylenet Triad](https://github.com/Boylenet-Labs/triad) | Concurrent CPU, integrated Arc GPU (Vulkan 1.4), and NPU 3720 AI workload orchestration on Intel Arrow Lake-S with wrap-safe Intel RAPL `pkg`/`psys` power telemetry and silent numerical corruption guards | Apache-2.0 |
-| [Boylenet Turing](https://github.com/Boylenet-Labs/turing) | Turing (`sm_75`) CUDA kernels for Tesla T4 and RTX 2080 Ti GPUs, 25GbE RoCEv2 KV-cache transport prototypes, Rust KV-slab codec tests, and preserved `NO-GO` failure proofs | Apache-2.0 |
-| [Boylenet Multipath](https://github.com/Boylenet-Labs/multipath) | Asymmetric USB-C and Ethernet multipath MPTCP scheduler (`usbc_blest`), CO-RE eBPF transparent TCP-to-MPTCP upgrader, FRR OSPF/BFD templates, and a `netns`/`veth`/`tc` benchmark harness | GPL-2.0 |
-| [Boylenet USB-C Net](https://github.com/Boylenet-Labs/usbc-net) | Linux kernel L3 networking over USB-C xHCI Debug Capability (`xhci_dbc`) with CRC32C-protected v5 superframes, TSO, native XDP `DEVMAP_HASH` forwarding, and bring-up benchmarks | GPL-2.0 |
-| [Boylenet Security Showcase](https://github.com/Boylenet-Labs/security-showcase) | Curated public extract of runtime secret DLP redaction with ReDoS CPU-scaling guards, host/sandbox containment policies, CI supply-chain provenance gates, and Linux `xhci_dbc` root-cause analysis | MIT |
+> **Public Release Note:** Every live repository listed below is an independent public repository under `Boylenet-Labs/<repo>` that runs standalone with zero mandatory sibling installs. Planned ecosystem modules (`boylenet-ecosystem` and `observatory`) are explicitly marked as forthcoming and are not yet live GitHub repositories. Use the offline interactive walkthrough at [`walkthrough/ecosystem_interactive_tour.html`](../walkthrough/ecosystem_interactive_tour.html) to inspect standalone vs. integrated modes, schemas, and sanitized receipts without network access.
 
-## Interactive Portal & Research Infrastructure
+---
 
-- **Interactive Benchmark Explorer (live):** [boylenet-labs.github.io](https://boylenet-labs.github.io/) — Browse published receipts, hardware profiles, methodology, and interactive architecture diagrams.
+## Architectural Principles
 
-| Project | Focus | License |
-| --- | --- | --- |
-| [Boylenet Atlas](https://github.com/Boylenet-Labs/atlas) | Hardware capability, topology, and virtualization-masking profiler (5-tier SHA-256 silicon fingerprinting) | Apache-2.0 |
-| [Boylenet Grid](https://github.com/Boylenet-Labs/grid) | Power-aware compute admission solver enforcing NEC 80% branch-circuit limits with fail-closed telemetry gates | Apache-2.0 |
-| [Boylenet Bench](https://github.com/Boylenet-Labs/bench) | Deterministic benchmark receipt validation, paired non-parametric statistics, OPSEC scanning, and Replay regression gating | Apache-2.0 |
-| [Boylenet Publications](https://github.com/Boylenet-Labs/publications) | Reproducible systems research articles, immutable receipts, and verification suites from Boylenet Labs | Apache-2.0 |
+1. **Standalone-First, Optionally Composable** — Every tool installs, tests, and executes independently with zero mandatory sibling repositories and zero circular dependencies. Cross-project integration happens strictly through optional capability discovery (`importlib.metadata` entry points in group `boylenet.ecosystem.v1` or local JSON manifest directories). Missing peers resolve cleanly to `COULD_NOT_LOOK` without crashing or inventing data.
+2. **Simulation-Only Safety Boundaries** — Control-plane and electrical-graph tooling (`Boylenet-Labs/grid`, package `boylenet-grid`) enforces `execution_mode = "simulation_only"` at schema validation time. Any request for `network_egress`, `live_hardware_mutation`, `subprocess_execution`, live broker integration, or enforced relay hooks fails closed before execution.
+3. **Reproducible, Strict Receipts** — Measurements and audit artifacts serialize as strict RFC 8259 JSON (rejecting duplicate keys, `NaN`, `Infinity`, and excess nesting) with canonical SHA-256 digests compatible with RFC 8785 float normalization. Current `v1` and legacy `v0` formats remain distinguishable via explicit `legacy_adapted` markers.
+4. **Zero-Mock Telemetry & Explicit Provenance** — Silicon counters (`rapl_pkg`, `rapl_psys`, `nvml_board`) always carry `includes_wall_overhead: false`; wall meters (`wall_ups`, `pdu_outlet`, `redfish_psu`, `external_wall_meter`) carry `includes_wall_overhead: true`. Contract validators fail closed on mismatches, stale timestamps, thermal throttling masked as `ok`, or IEC binary (`MiB / 1024`) vs. decimal slips.
+5. **Fail-Closed OPSEC by Construction** — Sanitization gates run both before emission and on verification: zero RFC 1918 / RFC 6598 / loopback / link-local addresses, zero user home paths, zero MACs or serial/service tags, zero secrets, and zero live telemetry exposure in public artifacts.
 
-## Systems Stack
+---
 
-```mermaid
-flowchart TB
-    subgraph HW["Hardware Acceleration"]
-        direction LR
-        turing["Boylenet Turing (sm_75 CUDA / RoCEv2)"]
-        triad["Boylenet Triad (CPU / iGPU / NPU / RAPL)"]
-    end
+## Project Portfolio
 
-    subgraph RT["Disaggregated Runtime"]
-        fabric["Boylenet Fabric (Quantized KV + CRC32C)"]
-    end
+### Core Infrastructure & Verification Tools (Live Public Repositories)
 
-    subgraph NET["Interconnect & Transport"]
-        direction LR
-        usbc["Boylenet USB-C Net (xhci_dbc / XDP / TSO)"]
-        multipath["Boylenet Multipath (MPTCP / eBPF / FRR)"]
-    end
+| Repository | Package | Role | License | Scope & Key Guarantees |
+| --- | --- | --- | --- | --- |
+| `Boylenet-Labs/atlas` | `boylenet-atlas` | Topology & capability manifests | Apache-2.0 | Read-only hardware probing (`cpu_numa`, `accelerators`, `fabric_links`), `atlas.v1` validation, 5-tier SHA-256 fingerprinting (`hardware_fp`, `firmware_fp`, `software_fp`, `topology_fp`, `roofline_fp` + `cluster_topology_fp`), `atlas diff` drift detection, NFD/DRA preview export, and mandatory OPSEC sanitization. |
+| `Boylenet-Labs/grid` | `boylenet-grid` | Power-aware admission simulator | Apache-2.0 | Strictly `simulation_only` electrical-graph DAG solver (`grid_policy.schema.json`, `schema_version: "1.0.0"`). Models NEC 80% continuous branch limits (`1,440 W` / `1,920 W` / `2,880 W` at `120 V` single-phase), provenance safety multipliers (`1.00x` wall UPS to `1.30x` RAPL package), freshness/stale-storm/frozen-gauge guards, `ALLOW`/`DEFER`/`DENY` admission, and `P0`-protected deterministic shedding. |
+| `Boylenet-Labs/bench` | `boylenet-bench` | Reproducibility & stats verifier | Apache-2.0 | Zero-dependency Python 3.12+ library and CLI (`boylenet-bench/v1`). Strict receipt validation, IEC binary unit checks, paired Wilcoxon signed-rank / Mann-Whitney U, seeded bootstrap 95% CIs, Holm-Bonferroni `p_holm`, 4-state operating-region verdicts, README-vs-receipt drift checks, Replay v0.1, 13-class OPSEC gate, leaf adapters, and BMF export. |
 
-    subgraph VAL["Reproducible Validation & Security"]
-        sec["Boylenet Security Showcase (DLP / Supply-Chain / Root-Cause)"]
-    end
+### Empirical Systems Research Suites (Live Public Repositories)
 
-    turing --> fabric
-    triad --> fabric
-    fabric --> usbc
-    fabric --> multipath
-    usbc --> multipath
-    usbc --> sec
-    multipath --> sec
-```
+| Repository | Domain | License | Scope & Verified Artifacts |
+| --- | --- | --- | --- |
+| `Boylenet-Labs/triad` | Single-package heterogeneous concurrency | Apache-2.0 | Intel Core Ultra 5 235T (`35 W` TDP class) concurrent CPU + integrated Arc Vulkan GPU + NPU 3720 study: `3 x 32.0 s` NTP-aligned 3-node counterbalanced runs, on-package RAPL (`pkg`/`psys`, explicitly non-wall), and two reproduced OpenVINO numerical correctness findings (FP32 `cos_min >= 0.999996` vs. QDQ INT8 `cos_vs_cpu_fp32_pooled = 0.987687`). |
+| `Boylenet-Labs/turing` | Legacy GPU (`sm_75`) acceleration | Apache-2.0 | Turing `sm_75` ceiling and kernel study across 52 strict JSON receipts + 1 PCIe offload text receipt (53 total, 9 charts): FlashAttention-Turing attribution, 72-shape `ExLlamaV3` `hgemm_f16acc` crossover, Humming precision ladder, static SageAttention `NO-GO` roofline, 4-engine serving matrix, and codec trade-offs. |
+| `Boylenet-Labs/fabric` | Disaggregated KV-cache serving | Apache-2.0 | Dual Tesla T4 codec A/B and operating-region study (`fabric.dual_t4_gpu_codec_ab.v1`): locked pre-registered primary hypothesis family (`m = 4`, cap `<= 8`, power-cliff guard), `256 MiB` wire cap, and `15 + 15 min` `1 Hz` sustained-load replay template. *V2.1 article bundle stays fail-closed until merged receipts populate all placeholders.* |
+| `Boylenet-Labs/multipath` | Debug-port & MPTCP networking | `GPL-2.0-only` | Companion to `Boylenet-Labs/usbc-net`: in-kernel USB-C `xhci_dbc` networking reaching `4.4 Gbps` bidirectional, heterogeneous MPTCP reaching `4.322 Gbps` combined, and the preserved immutable `0.002 Gbps` BLEST stall negative control receipt (`boylenet.multipath.physical_active_active.v1`). |
+| `Boylenet-Labs/usbc-net` | Direct host-to-host USB-C networking | `GPL-2.0-only` (microbench `MIT`) | In-kernel Linux `xhci_dbc` debug-port networking driver, XDP/socket tooling, CRC32C microbenchmarks, and 24-hour soak harnesses. |
 
-## Engineering Standards & Reproducibility Charter
+### Publications, Security & Organization (Live Public Repositories)
 
-- **Hardware-verified receipts:** Published measurements use binary `GiB`/`MiB` units, matched timing windows, explicit denominators, and machine-readable logs. On-package power telemetry (such as Intel RAPL `pkg` and `psys`) is labeled separately from external wall-meter watts.
-- **Preserved negative and inconclusive results:** Regressions, throttled runs, skipped paths, silent numerical corruption attributions, `NO-GO` kernel evaluations, and blocked transport configurations stay visible rather than being dropped or masked behind silent fallbacks.
-- **Independent multi-family code review:** Substantive changes and benchmark claims undergo independent review across distinct model/reviewer families alongside automated tests before publication or merge.
-- **Pre-implementation upstream collision and license audits:** New components check existing upstream work, compatibility boundaries, attribution requirements, and license compatibility before code is written or shipped.
-- **Transparent AI-assisted engineering:** Contributors disclose material AI assistance, distinguish automated test output from human verification, and remain accountable for every submitted line and claim. See [AI-assisted development](https://github.com/Boylenet-Labs/.github/blob/main/AI_ASSISTED_DEVELOPMENT.md).
+| Repository | Role | License | Scope |
+| --- | --- | --- | --- |
+| `Boylenet-Labs/publications` | Research archive & receipts | Apache-2.0 | Reproducible systems research articles, immutable benchmark receipts, and verification suites. |
+| `Boylenet-Labs/security-showcase` | Security controls & kernel RCA | MIT | Curated security controls, CI supply-chain provenance gates, and Linux kernel `xhci_dbc` transfer-ring root-cause analysis. |
+| `Boylenet-Labs/Boylenet-Labs.github.io` | Benchmark explorer & site | Apache-2.0 | Static GitHub Pages site and interactive benchmark explorer for Boylenet Labs research. |
+| `Boylenet-Labs/.github` | Organization profile & methodology | Apache-2.0 | Organization landing profile, contribution guidelines, security policy, and showcase kit. |
 
-## Selected Open-Source Upstream Contributions
+### Forthcoming / Planned Ecosystem Modules (Not Live Today)
 
-### Pull Requests
+> **Status:** The two modules below are planned ecosystem components that are **not yet published as live repositories** under `Boylenet-Labs/`. Every live repository above runs standalone without them.
 
-- [tracel-ai/cubecl#2570](https://github.com/tracel-ai/cubecl/pull/2570) — `fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen` *(open)*
-- [FRRouting/frr#24995](https://github.com/FRRouting/frr/pull/24995) — `bfdd: stop periodic TX when RemoteMinRxInterval is zero` *(open)*
+| Planned Module | Status | Planned License | Planned Role & Key Guarantees |
+| --- | --- | --- | --- |
+| `boylenet-ecosystem` | Forthcoming / planned | MIT | Pure-stdlib Python 3.11+ contract & discovery layer bundling Draft 2020-12 schemas (`boylenet.ecosystem.capability.v1`, `boylenet.ecosystem.receipt.v1`), strict RFC 8259 JSON + RFC 8785 digesting, `simulation_only` safety enforcement, `v0`/`v1` adaptation, and optional `boylenet.ecosystem.v1` discovery. |
+| `observatory` | Forthcoming / planned | Apache-2.0 | Offline, fail-closed delayed aggregate snapshot publisher (`boylenet.observatory.public_snapshot.v1`). Strict 14-field allowlist (`additionalProperties: false`), `>= 60 s` UTC bucket delay buffer (`max_depth=1442`), coarse bucketing (`5%` power, `250 W` envelope, `0.1 Gbps` fabric), explicit `SIMULATED` vs. `DELAYED_AGGREGATE` mode, entropy/base64 OPSEC screening, and fail-closed consumer verifier. |
 
-### Hardware Validation & Empirical Benchmarks
+---
 
-- [open-mpi/hwloc#779](https://github.com/open-mpi/hwloc/pull/779#issuecomment-7892080356) — Hardware validation on an Intel Arrow Lake-S integrated GPU (`i915` / Mesa Vulkan 1.4) for Vulkan GPU discovery support
-- [influxdata/telegraf#19954](https://github.com/influxdata/telegraf/issues/19954#issuecomment-7892080561) — Prototype validation notes for Redfish `ThermalSubsystem` and `PowerSubsystem` collection
-- [openvinotoolkit/openvino#40411](https://github.com/openvinotoolkit/openvino/issues/40411#issuecomment-7892080797) — Independent Linux reproduction on Intel Arrow Lake-S NPU 3720 (compiler `524293`)
-- [openvinotoolkit/oneDNN#347](https://github.com/openvinotoolkit/oneDNN/pull/347#issuecomment-7892081024) — Cross-architecture validation of AVX2 small-OS large-K FP32 `brgemm` blocking
-- [restic/restic#4371](https://github.com/restic/restic/issues/4371#issuecomment-7892081303) — Empirical `--pack-size` sweep (`16 MiB` to `512 MiB`) quantifying disk-backed temporary pack trade-offs
+## Quickstart Matrix
 
-## Reproduce, Contribute, or Reach Out
+Every live repository runs locally in read-only, offline, or simulation-only mode with no external cluster required.
 
-Pick a repository, run its baseline and candidate on the same hardware, and report both improvements and regressions in the project's issue tracker.
+| Repository / Module | Install / Check Setup | Primary Check / Demo Command (from repo root) | Default Safety Posture |
+| --- | --- | --- | --- |
+| `Boylenet-Labs/atlas` (`boylenet-atlas`) | `python3 -m pip install -e ".[dev]"` | `atlas probe --local --sanitize --out local_node.json` | Read-only local inspection, fail-closed OPSEC sanitizer |
+| `Boylenet-Labs/grid` (`boylenet-grid`) | `python3 -m pip install -e .` | `grid admit --policy examples/policy_dual_circuit.json --telemetry examples/telemetry_normal.json --job examples/job_rust_compile.json --now-epoch 1766260800.0` | Strictly `simulation_only`, exit `0`/`75`/`1`/`2` |
+| `Boylenet-Labs/bench` (`boylenet-bench`) | `python3 -m pip install -e ".[dev]"` | `boylenet-bench opsec-check --self-test && boylenet-bench drift-check --self-test` | Offline verifier, fail-closed on NaN / drift / leaks |
+| `Boylenet-Labs/triad` | Bundle checksum check | `sha256sum -c benchmarks/receipts/SHA256SUMS` | Pinned receipts + RAPL non-wall disclosure |
+| `Boylenet-Labs/turing` | Bundle checksum check | `sha256sum -c benchmarks/receipts/SHA256SUMS && pytest -v` | 53 pinned receipts, standalone OPSEC test |
+| `Boylenet-Labs/fabric` | Template verification | `make crc32c && pytest -v && ruff check --no-cache .` | Fail-closed unpopulated placeholder gate |
+| `Boylenet-Labs/multipath` | Bundle checksum check | `sha256sum -c benchmarks/receipts/SHA256SUMS && pytest -v` | Immutable negative control preserved |
+| `boylenet-ecosystem` *(forthcoming)* | `python3 -m pip install -e .` *(when published)* | `boylenet-ecosystem demo-pipeline --json` | Offline, zero runtime deps, missing peers -> `COULD_NOT_LOOK` |
+| `observatory` *(forthcoming)* | `python3 -m pip install -e ".[dev]"` *(when published)* | `pytest -v && mypy --strict src tests` | Zero network calls, `>= 60 s` delay buffer enforced |
 
-[Explorer](https://boylenet-labs.github.io/) · [Benchmark methodology](https://github.com/Boylenet-Labs/.github/blob/main/BENCHMARK_METHODOLOGY.md) · [Contributing](https://github.com/Boylenet-Labs/.github/blob/main/CONTRIBUTING.md) · [AI-assisted development](https://github.com/Boylenet-Labs/.github/blob/main/AI_ASSISTED_DEVELOPMENT.md) · [Code of conduct](https://github.com/Boylenet-Labs/.github/blob/main/CODE_OF_CONDUCT.md) · [Security](https://github.com/Boylenet-Labs/.github/blob/main/SECURITY.md) · [Discussions](https://github.com/orgs/Boylenet-Labs/discussions) · [Contact](mailto:boylenetlabs@pm.me)
+---
+
+## Power & Measurement Conventions
+
+| Meter Source | `provenance_class` | `includes_wall_overhead` | Grid Default Multiplier |
+| --- | --- | --- | ---: |
+| `wall_ups` | `wall` | `true` | `1.00x` |
+| `pdu_outlet` / `redfish_psu` | `wall` | `true` | `1.02x` |
+| `external_wall_meter` | `wall` | `true` | `1.00x` |
+| `rapl_psys` | `silicon` | `false` | `1.15x` |
+| `nvml_board` | `silicon` | `false` | `1.25x` |
+| `rapl_pkg` | `silicon` | `false` | `1.30x` |
+| `tdp_fallback` (grid only) | fallback | n/a | `1.00x` of declared TDP |
+
+> Silicon counters (`rapl_pkg`, `rapl_psys`, `nvml_board`) exclude external AC/PSU losses and must never be reported as wall power. Memory capacities use exact IEC binary units (`1 GiB = 1,024 MiB`).
+
+---
+
+## Explore This Showcase Kit
+
+- **Architecture diagram:** [`assets/boylenet_ecosystem_architecture.svg`](../assets/boylenet_ecosystem_architecture.svg)
+- **Interactive offline tour:** [`walkthrough/ecosystem_interactive_tour.html`](../walkthrough/ecosystem_interactive_tour.html)
+- **OPSEC & integrity gate:** [`scripts/verify_opsec_gate.py`](../scripts/verify_opsec_gate.py)
+- **Automated verification suite:** [`tests/test_showcase_opsec_and_integrity.py`](../tests/test_showcase_opsec_and_integrity.py)
+- **Checksum manifest:** [`SHA256SUMS.txt`](../SHA256SUMS.txt)
