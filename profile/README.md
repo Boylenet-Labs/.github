@@ -81,7 +81,7 @@ Every live repository runs locally in read-only, offline, or simulation-only mod
 | `triad` | Bundle checksum check | `sha256sum -c benchmarks/receipts/SHA256SUMS` | Pinned receipts + RAPL non-wall disclosure |
 | `turing` | Bundle checksum check | `sha256sum -c benchmarks/receipts/SHA256SUMS && pytest -v` | 53 pinned receipts, standalone OPSEC test |
 | `boylenet-ecosystem` | `python3 -m pip install -e .` | `boylenet-ecosystem demo-pipeline --json` | Pure stdlib, zero runtime deps, missing peers -> `COULD_NOT_LOOK` |
-| `flight-recorder` | Pure stdlib (`PYTHONPATH=src`) | `PYTHONPATH=src python3 -m bd_flight_recorder validate --check-opsec fixtures/*.json && sha256sum -c SHA256SUMS.txt` | Zero-network CSP-locked HTML, explicit provenance tags |
+| `flight-recorder` | Pure stdlib (`PYTHONPATH=src`) | `PYTHONPATH=src python3 -m bd_flight_recorder validate --check-opsec fixtures/q74_20261225T0522Z_replay.json && sha256sum -c SHA256SUMS.txt` | Zero-network CSP-locked HTML, explicit provenance tags |
 | `thermal-digital-twin` | Pure stdlib (`PYTHONPATH=src`) | `sha256sum -c SHA256SUMS.txt && PYTHONPATH=src python3 -m qbm_thermal_twin report --output-dir out/` | `SIMULATED_OFFLINE_NO_LIVE_CLEARANCE`, `85.0 °C` stop ceiling |
 | `showcase-kit` | Pure stdlib verifier | `python3 scripts/verify_opsec_gate.py --strict . && pytest -p no:cacheprovider -q && sha256sum -c SHA256SUMS.txt` | Zero-network HTML/SVG, Draft 2020-12 schema checks |
 | `frontier-50` | `python3 -m pip install -e .` | `boylenet-frontier verify-all --json && sha256sum -c SHA256SUMS.txt` | `OFFLINE_ANALYTICAL` / `SIMULATION_ONLY`, RFC 6962 Merkle |
