@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" role="img" aria-labelledby="svg-title svg-desc">
   <title id="svg-title">Boylenet-Labs Ecosystem Architecture</title>
-  <desc id="svg-desc">Publication-grade architecture diagram showing the 7 core standalone Boylenet-Labs repositories with live boylenet.ecosystem.v1 contracts (including turing SignFWHT128 32K-1M, bench llm-eval byte-iso gate, and grid multi-UPS Peukert rebalancer), the live MIT boylenet-ecosystem discovery package, the strict boylenet-grid simulation-only firewall, the boylenet-bench reproducible receipt pipeline, the planned delayed one-way observatory boundary, and the 5 additional 25 Dec 2026 Quad-BOARD releases (flight-recorder, thermal-digital-twin, showcase-kit, frontier-50, and silicon-research with 12 merged bundles 01-12 plus open PR #7 for Bundle 13 / E41 at 512K).</desc>
+  <desc id="svg-desc">Publication-grade architecture diagram showing the 7 core standalone Boylenet-Labs repositories with live boylenet.ecosystem.v1 contracts (including turing SignFWHT128 32K-1M, bench llm-eval byte-iso gate, and grid multi-UPS Peukert rebalancer), the live MIT boylenet-ecosystem discovery package, the strict boylenet-grid simulation-only firewall, the boylenet-bench reproducible receipt pipeline, the planned delayed one-way observatory boundary, and the 5 additional 25 Dec 2026 Cross-checked releases (flight-recorder, thermal-digital-twin, showcase-kit, frontier-50, and silicon-research with 20 merged bundles 01-20 for Bundle 13 / E41 at 512K).</desc>
   <style>
     :root {
       --bg-page: #f8fafc;
@@ -365,10 +365,10 @@
     <text x="1006" y="332" text-anchor="middle" class="edge-lbl" fill="var(--accent-violet)">agg</text>
   </g>
 
-  <!-- Quad-BOARD Releases Strip (25 Dec 2026) -->
+  <!-- Cross-checked Releases Strip (25 Dec 2026) -->
   <g id="row-quad-board-releases">
     <rect x="34" y="690" width="1212" height="98" rx="12" fill="var(--bg-panel)" stroke="var(--border-outer)" stroke-width="1.2" />
-    <text x="50" y="710" class="section-kicker" fill="var(--accent-green)">QUAD-BOARD RELEASES &#183; 25 DEC 2026  (APACHE-2.0  &#183;  PLUS LIVE MIT boylenet-ecosystem ABOVE  &#183;  13-REPO CORE CATALOG)</text>
+    <text x="50" y="710" class="section-kicker" fill="var(--accent-green)">Cross-checked RELEASES &#183; 25 DEC 2026  (APACHE-2.0  &#183;  PLUS LIVE MIT boylenet-ecosystem ABOVE  &#183;  13-REPO CORE CATALOG)</text>
 
     <!-- 1. flight-recorder -->
     <g id="repo-flight-recorder">
@@ -406,7 +406,7 @@
     <g id="repo-silicon-research">
       <rect x="1006" y="720" width="224" height="56" rx="8" fill="var(--bg-card)" stroke="var(--accent-green-border)" stroke-width="1.1" />
       <text x="1018" y="739" class="mini-title">silicon-research</text>
-      <text x="1018" y="754" class="body-sm">12 bundles + PR #7 (512K)</text>
+      <text x="1018" y="754" class="body-sm">20 bundles (01-20) · E36-E52</text>
       <text x="1018" y="768" class="code-xs">E36-E41 &#183; disconfirmations</text>
     </g>
   </g>
